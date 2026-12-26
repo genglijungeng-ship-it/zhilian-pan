@@ -1,0 +1,2 @@
+#EXTM3U
+测试台,http://example.com/live.m3u8
