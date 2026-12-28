@@ -1,0 +1,871 @@
+{
+  "log": {
+    "level": "info"
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "https",
+        "tag": "remote",
+        "server": "8.8.8.8",
+        "detour": "全球门"
+      },
+      {
+        "type": "udp",
+        "tag": "local",
+        "server": "223.5.5.5"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": [
+          "geosite-cn"
+        ],
+        "server": "local"
+      }
+    ],
+    "final": "remote",
+    "strategy": "prefer_ipv4"
+  },
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "全球门",
+      "outbounds": [
+        "智能",
+        "家宽池",
+        "国家-香港",
+        "国家-台湾",
+        "国家-韩国",
+        "国家-日本",
+        "国家-越南",
+        "国家-美国",
+        "国家-荷兰",
+        "机房池",
+        "direct"
+      ],
+      "default": "智能"
+    },
+    {
+      "type": "urltest",
+      "tag": "智能",
+      "outbounds": [
+        "家宽·韩国·首尔-韩国家宽",
+        "家宽·日本·首尔-日本家宽",
+        "家宽·香港·首尔-香港家宽",
+        "家宽·台湾·首尔-台湾家宽",
+        "家宽·越南·首尔-越南家宽",
+        "家宽·韩国·首尔-首尔直出",
+        "机房·机房入口·优选IPv4_SJC圣何塞_25.4 #1",
+        "机房·机房入口·优选IPv4_HKG香港_16.31 #2",
+        "机房·机房入口·优选IPv4_HKG香港_15.95 #3",
+        "机房·机房入口·优选IPv4_HKG香港_15.67 #4",
+        "机房·机房入口·优选IPv4_HKG香港_14.01 #5",
+        "机房·机房入口·优选IPv4_HKG香港_13.81 #6",
+        "机房·机房入口·优选IPv4_HKG香港_10.48 #7",
+        "机房·机房入口·优选 cfip.1323123.xyz #8",
+        "机房·机房入口·优选 time.is #9",
+        "机房·机房入口·优选 staticdelivery.nexusmods.com #10",
+        "机房·机房入口·优选 18.4M #11",
+        "机房·机房入口·优选 16.9M #12",
+        "机房·机房入口·优选 14.2M #13",
+        "机房·机房入口·优选 13.7M #14",
+        "机房·机房入口·优选 13.4M #15",
+        "机房·机房入口·优选 手机实测绿 11.5M #16",
+        "机房·机房入口·优选 12.6M #17",
+        "机房·机房入口·优选 12.2M #18",
+        "机房·机房入口·优选 9.8M #19",
+        "机房·机房入口·优选 8.6M #20",
+        "机房·机房入口·优选 8.5M #21"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 80
+    },
+    {
+      "type": "selector",
+      "tag": "家宽池",
+      "outbounds": [
+        "家宽·韩国·首尔-韩国家宽",
+        "家宽·日本·首尔-日本家宽",
+        "家宽·香港·首尔-香港家宽",
+        "家宽·台湾·首尔-台湾家宽",
+        "家宽·越南·首尔-越南家宽",
+        "家宽·自动·首尔-自动最快",
+        "家宽·韩国·首尔-首尔直出"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "机房池",
+      "outbounds": [
+        "机房·机房入口·优选IPv4_SJC圣何塞_25.4 #1",
+        "机房·机房入口·优选IPv4_HKG香港_16.31 #2",
+        "机房·机房入口·优选IPv4_HKG香港_15.95 #3",
+        "机房·机房入口·优选IPv4_HKG香港_15.67 #4",
+        "机房·机房入口·优选IPv4_HKG香港_14.01 #5",
+        "机房·机房入口·优选IPv4_HKG香港_13.81 #6",
+        "机房·机房入口·优选IPv4_HKG香港_10.48 #7",
+        "机房·机房入口·优选 cfip.1323123.xyz #8",
+        "机房·机房入口·优选 time.is #9",
+        "机房·机房入口·优选 staticdelivery.nexusmods.com #10",
+        "机房·机房入口·优选 18.4M #11",
+        "机房·机房入口·优选 16.9M #12",
+        "机房·机房入口·优选 14.2M #13",
+        "机房·机房入口·优选 13.7M #14",
+        "机房·机房入口·优选 13.4M #15",
+        "机房·机房入口·优选 手机实测绿 11.5M #16",
+        "机房·机房入口·优选 12.6M #17",
+        "机房·机房入口·优选 12.2M #18",
+        "机房·机房入口·优选 9.8M #19",
+        "机房·机房入口·优选 8.6M #20",
+        "机房·机房入口·优选 8.5M #21",
+        "机房·日本·Proton-JP",
+        "机房·美国·Proton-US",
+        "机房·荷兰·Proton-NL"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "国家-香港",
+      "outbounds": [
+        "家宽·香港·首尔-香港家宽"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "国家-台湾",
+      "outbounds": [
+        "家宽·台湾·首尔-台湾家宽"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "国家-韩国",
+      "outbounds": [
+        "家宽·韩国·首尔-韩国家宽",
+        "家宽·韩国·首尔-首尔直出"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 80
+    },
+    {
+      "type": "urltest",
+      "tag": "国家-日本",
+      "outbounds": [
+        "家宽·日本·首尔-日本家宽",
+        "机房·日本·Proton-JP"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m",
+      "tolerance": 80
+    },
+    {
+      "type": "selector",
+      "tag": "国家-越南",
+      "outbounds": [
+        "家宽·越南·首尔-越南家宽"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "国家-美国",
+      "outbounds": [
+        "机房·美国·Proton-US"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "国家-荷兰",
+      "outbounds": [
+        "机房·荷兰·Proton-NL"
+      ]
+    },
+    {
+      "type": "vless",
+      "tag": "家宽·韩国·首尔-韩国家宽",
+      "server": "media-sync.onpod.ai",
+      "server_port": 443,
+      "uuid": "89a92809-3525-42b0-a6cd-e3205776bc80",
+      "tls": {
+        "enabled": true,
+        "server_name": "media-sync.onpod.ai"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ee8b183c6cea8d9f19-kr",
+        "headers": {
+          "Host": "media-sync.onpod.ai"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "家宽·日本·首尔-日本家宽",
+      "server": "media-sync.onpod.ai",
+      "server_port": 443,
+      "uuid": "f8b4736b-5d75-4c8c-9f2e-5ee688de4ab3",
+      "tls": {
+        "enabled": true,
+        "server_name": "media-sync.onpod.ai"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/d317f78f4f74d66843-jp",
+        "headers": {
+          "Host": "media-sync.onpod.ai"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "家宽·香港·首尔-香港家宽",
+      "server": "media-sync.onpod.ai",
+      "server_port": 443,
+      "uuid": "b1cc0cc7-ae4a-43cb-b7a1-95572b1305ff",
+      "tls": {
+        "enabled": true,
+        "server_name": "media-sync.onpod.ai"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/d2a88ee0f329909e99-hk",
+        "headers": {
+          "Host": "media-sync.onpod.ai"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "家宽·台湾·首尔-台湾家宽",
+      "server": "media-sync.onpod.ai",
+      "server_port": 443,
+      "uuid": "48060e6a-8630-4591-be13-fcbfdc037534",
+      "tls": {
+        "enabled": true,
+        "server_name": "media-sync.onpod.ai"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ff743c0ebe6ea7d8a7-tw",
+        "headers": {
+          "Host": "media-sync.onpod.ai"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "家宽·越南·首尔-越南家宽",
+      "server": "media-sync.onpod.ai",
+      "server_port": 443,
+      "uuid": "e3c7a793-53c8-4819-b0e1-4a499226f4e2",
+      "tls": {
+        "enabled": true,
+        "server_name": "media-sync.onpod.ai"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/fe07b1d59a93cd7efb-vn",
+        "headers": {
+          "Host": "media-sync.onpod.ai"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "家宽·自动·首尔-自动最快",
+      "server": "media-sync.onpod.ai",
+      "server_port": 443,
+      "uuid": "61645ad4-ecb6-491d-99cf-862eefb97900",
+      "tls": {
+        "enabled": true,
+        "server_name": "media-sync.onpod.ai"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/57d0faa961cbb89056-auto",
+        "headers": {
+          "Host": "media-sync.onpod.ai"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "家宽·韩国·首尔-首尔直出",
+      "server": "media-sync.onpod.ai",
+      "server_port": 443,
+      "uuid": "a04f382e-4b3c-41c5-8ddd-b600e7c91acc",
+      "tls": {
+        "enabled": true,
+        "server_name": "media-sync.onpod.ai"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/34c86bc02a8defeb30-seoul",
+        "headers": {
+          "Host": "media-sync.onpod.ai"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选IPv4_SJC圣何塞_25.4 #1",
+      "server": "104.17.131.19",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选IPv4_HKG香港_16.31 #2",
+      "server": "104.20.24.194",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选IPv4_HKG香港_15.95 #3",
+      "server": "172.67.202.188",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选IPv4_HKG香港_15.67 #4",
+      "server": "104.21.36.18",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选IPv4_HKG香港_14.01 #5",
+      "server": "104.18.24.221",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选IPv4_HKG香港_13.81 #6",
+      "server": "104.26.10.82",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选IPv4_HKG香港_10.48 #7",
+      "server": "162.159.128.41",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 cfip.1323123.xyz #8",
+      "server": "cfip.1323123.xyz",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 time.is #9",
+      "server": "time.is",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 staticdelivery.nexusmods.com #10",
+      "server": "staticdelivery.nexusmods.com",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 18.4M #11",
+      "server": "104.19.64.1",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 16.9M #12",
+      "server": "104.17.192.1",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 14.2M #13",
+      "server": "104.27.19.224",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 13.7M #14",
+      "server": "104.17.32.1",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 13.4M #15",
+      "server": "104.16.128.1",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 手机实测绿 11.5M #16",
+      "server": "104.17.128.1",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 12.6M #17",
+      "server": "104.17.64.1",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 12.2M #18",
+      "server": "104.16.64.1",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 9.8M #19",
+      "server": "104.21.64.1",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 8.6M #20",
+      "server": "104.20.0.1",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·机房入口·优选 8.5M #21",
+      "server": "104.16.192.1",
+      "server_port": 443,
+      "uuid": "e01b4846-b21c-476e-888a-7f73095d0efc",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog-assets-sync-1so.pages.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/q5fl5uw52i",
+        "headers": {
+          "Host": "blog-assets-sync-1so.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·日本·Proton-JP",
+      "server": "media-sync.onpod.ai",
+      "server_port": 443,
+      "uuid": "12f55063-a03f-40ca-bc9b-7e1cfc8536f3",
+      "tls": {
+        "enabled": true,
+        "server_name": "media-sync.onpod.ai"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/e6a6fb9b142ea173e6-pjp",
+        "headers": {
+          "Host": "media-sync.onpod.ai"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·美国·Proton-US",
+      "server": "media-sync.onpod.ai",
+      "server_port": 443,
+      "uuid": "12f55063-a03f-40ca-bc9b-7e1cfc8536f3",
+      "tls": {
+        "enabled": true,
+        "server_name": "media-sync.onpod.ai"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/fa1bbefd03d62efca9-pus",
+        "headers": {
+          "Host": "media-sync.onpod.ai"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "机房·荷兰·Proton-NL",
+      "server": "media-sync.onpod.ai",
+      "server_port": 443,
+      "uuid": "12f55063-a03f-40ca-bc9b-7e1cfc8536f3",
+      "tls": {
+        "enabled": true,
+        "server_name": "media-sync.onpod.ai"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/61f86580f2afe87f42-pnl",
+        "headers": {
+          "Host": "media-sync.onpod.ai"
+        }
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "ip_is_private": true,
+        "outbound": "direct"
+      },
+      {
+        "rule_set": [
+          "geosite-cn",
+          "geoip-cn"
+        ],
+        "outbound": "direct"
+      }
+    ],
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "geosite-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
+        "download_detour": "全球门"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
+        "download_detour": "全球门"
+      }
+    ],
+    "final": "全球门",
+    "auto_detect_interface": true,
+    "default_domain_resolver": "local"
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true
+    }
+  }
+}
