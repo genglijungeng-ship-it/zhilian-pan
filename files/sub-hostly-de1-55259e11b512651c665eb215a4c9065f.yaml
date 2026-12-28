@@ -1,0 +1,33 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+dns:
+  enable: true
+  nameserver:
+  - 223.5.5.5
+  - 114.114.114.114
+  fallback:
+  - 8.8.8.8
+proxies:
+- name: 🇩🇪 电视-DE-1
+  type: vless
+  server: hostly-xray.hostly261123.hostly.ninja
+  port: 443
+  uuid: 0708fef8-a57b-49c7-9b17-96657ad5fd8e
+  network: ws
+  tls: true
+  servername: hostly-xray.hostly261123.hostly.ninja
+  ws-opts:
+    path: /3b9c4e6eab646c406e8c6989
+    headers:
+      Host: hostly-xray.hostly261123.hostly.ninja
+proxy-groups:
+- name: DE-1
+  type: select
+  proxies:
+  - 🇩🇪 电视-DE-1
+  - DIRECT
+rules:
+- GEOSITE,cn,DIRECT
+- GEOIP,CN,DIRECT
+- MATCH,DE-1
