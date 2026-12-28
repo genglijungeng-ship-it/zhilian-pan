@@ -1,0 +1,47 @@
+proxies:
+- name: Proton-JP
+  type: vless
+  server: media-sync.onpod.ai
+  port: 443
+  uuid: 12f55063-a03f-40ca-bc9b-7e1cfc8536f3
+  network: ws
+  tls: true
+  servername: media-sync.onpod.ai
+  udp: true
+  ws-opts:
+    path: /e6a6fb9b142ea173e6-pjp
+    headers:
+      Host: media-sync.onpod.ai
+- name: Proton-US
+  type: vless
+  server: media-sync.onpod.ai
+  port: 443
+  uuid: 12f55063-a03f-40ca-bc9b-7e1cfc8536f3
+  network: ws
+  tls: true
+  servername: media-sync.onpod.ai
+  udp: true
+  ws-opts:
+    path: /fa1bbefd03d62efca9-pus
+    headers:
+      Host: media-sync.onpod.ai
+- name: Proton-NL
+  type: vless
+  server: media-sync.onpod.ai
+  port: 443
+  uuid: 12f55063-a03f-40ca-bc9b-7e1cfc8536f3
+  network: ws
+  tls: true
+  servername: media-sync.onpod.ai
+  udp: true
+  ws-opts:
+    path: /61f86580f2afe87f42-pnl
+    headers:
+      Host: media-sync.onpod.ai
+proxy-groups:
+- name: PROTON
+  type: select
+  proxies:
+  - Proton-JP
+  - Proton-US
+  - Proton-NL
