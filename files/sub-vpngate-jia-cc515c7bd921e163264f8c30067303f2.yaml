@@ -1,0 +1,128 @@
+# 家宽订阅 v4 — 手机 -> 自家 Uberspace 中转 -> 家宽出口
+# 两个节点都已全链路实测通过 (generate_204=204, 出口 IP 与节点一致)
+# 🇺🇸 美国 AT&T 家宽 12.217.32.106 (Trojan) | 🇭🇰 香港 HKT 家宽 203.198.86.142 (hysteria2) | 🇭🇰 香港 HKT 219.79.192.18 (socks5) | 🇭🇰 香港 PCCW 42.200.173.250 (hysteria2) | 🇭🇰 香港 PCCW 42.200.173.250 (hysteria2) | 🇭🇰 香港 Netvigator 209.9.200.119 (hysteria2) | 🇹🇼 台湾 Chunghwa 61.228.115.2 (vless)
+# 台湾/日本/韩国/新加坡这次筛出的公开源全死了, 有新的再加
+# 新加坡 Viewqwest 195.133.135.238 (vmess) 2026-12-05 已撤（质量风险：被标为已知代理出口）
+# 仅供看公开内容, 勿登录银行/支付/重要账号
+mixed-port: 7890
+allow-lan: false
+mode: rule
+dns:
+  enable: true
+  nameserver:
+  - 223.5.5.5
+  - 114.114.114.114
+  fallback:
+  - 8.8.8.8
+proxies:
+- name: 🇺🇸 家宽-US-AT&T
+  type: vless
+  server: us261123.uber.space
+  port: 443
+  uuid: 8be5cc45-202a-4ffa-bdcc-24e20357064d
+  tls: true
+  sni: us261123.uber.space
+  network: ws
+  ws-opts:
+    path: /jia
+    headers:
+      Host: us261123.uber.space
+- name: 🇭🇰 家宽-HK-HKT
+  type: vless
+  server: us261123.uber.space
+  port: 443
+  uuid: 8a8bae11-b4f2-40f2-90b4-5564a3b7cab5
+  tls: true
+  sni: us261123.uber.space
+  network: ws
+  ws-opts:
+    path: /hy2
+    headers:
+      Host: us261123.uber.space
+- name: 🇭🇰 家宽-HK-HKT-2
+  type: vless
+  server: us261123.uber.space
+  port: 443
+  uuid: 55b210ed-4b39-4ec2-9b51-45a4dd90e338
+  tls: true
+  sni: us261123.uber.space
+  network: ws
+  ws-opts:
+    path: /hk1
+    headers:
+      Host: us261123.uber.space
+- name: 🇭🇰 家宽-HK-PCCW
+  type: vless
+  server: us261123.uber.space
+  port: 443
+  uuid: 989c3bfa-2aad-4cdb-b340-ea3bfcbbd389
+  tls: true
+  sni: us261123.uber.space
+  network: ws
+  ws-opts:
+    path: /hk2
+    headers:
+      Host: us261123.uber.space
+- name: 🇭🇰 家宽-HK-PCCW-2
+  type: vless
+  server: us261123.uber.space
+  port: 443
+  uuid: e5de7cfe-d3a7-4f35-82c4-206f8826313f
+  tls: true
+  sni: us261123.uber.space
+  network: ws
+  ws-opts:
+    path: /hk3
+    headers:
+      Host: us261123.uber.space
+- name: 🇭🇰 家宽-HK-Netvigator
+  type: vless
+  server: us261123.uber.space
+  port: 443
+  uuid: 0400626f-15a9-49f2-a8cd-8e96e07d8439
+  tls: true
+  sni: us261123.uber.space
+  network: ws
+  ws-opts:
+    path: /hk4
+    headers:
+      Host: us261123.uber.space
+- name: 🇹🇼 家宽-TW-Chunghwa
+  type: vless
+  server: us261123.uber.space
+  port: 443
+  uuid: 85ea0947-5d02-4b35-8f01-a5cd19e75747
+  tls: true
+  sni: us261123.uber.space
+  network: ws
+  ws-opts:
+    path: /tw1
+    headers:
+      Host: us261123.uber.space
+proxy-groups:
+- name: 🚀 家宽自动
+  type: url-test
+  proxies:
+  - 🇺🇸 家宽-US-AT&T
+  - 🇭🇰 家宽-HK-HKT
+  - 🇭🇰 家宽-HK-HKT-2
+  - 🇭🇰 家宽-HK-PCCW
+  - 🇭🇰 家宽-HK-PCCW-2
+  - 🇭🇰 家宽-HK-Netvigator
+  - 🇹🇼 家宽-TW-Chunghwa
+  url: http://www.gstatic.com/generate_204
+  interval: 60
+  lazy: false
+  tolerance: 50
+- name: 家宽手动
+  type: select
+  proxies:
+  - 🇺🇸 家宽-US-AT&T
+  - 🇭🇰 家宽-HK-HKT
+  - 🇭🇰 家宽-HK-HKT-2
+  - 🇭🇰 家宽-HK-PCCW
+  - 🇭🇰 家宽-HK-PCCW-2
+  - 🇭🇰 家宽-HK-Netvigator
+  - 🇹🇼 家宽-TW-Chunghwa
+rules:
+- MATCH,🚀 家宽自动
