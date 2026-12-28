@@ -1,0 +1,355 @@
+# 电视看港澳台快节点 — 单独链接（不混进家宽订阅）
+# 2026-12-06 00:40 用户手机（电信 5G）试 3 条 hysteria2 全失败；德国复测 3 条都活着
+# （10.56/9.85/2.97 Mbps）→ 大陆到境外 UDP 被拦。改走 TCP 节点。
+# 1号 台湾 VLESS Reality 9.36 Mbps | 2号 台湾 Trojan WS 6.57 Mbps（出口中华电信干净 IP）
+# 3号 香港 hysteria2 10.56 Mbps（德国实测；手机 5G 上 UDP 不通、家里 WiFi 可能通，留作备用）
+# 2026-12-06 14:40 地毯式重筛：110 条拨完只通 4 条（全是 proxy=true 兜底、无干净台港），加进 2 条当备份
+# 4号 新加坡 Trojan 8.12 Mbps（Datacamp，proxy=true）| 5号 美国 VMess 11.94 Mbps（GTHost，proxy=true）
+# 2026-12-06 18:15 HTTP 代理专筛：裸 HTTP 清单 + gproxynet/monosans/proxifly 三源，台港 HTTP 共 31 条拨完只通 1 条
+# 6号 香港 HTTP 8.22 Mbps（Google Cloud，proxy=true/hosting=true，机房 IP、不干净，仅当看电视备用）
+# 2026-12-06 21:45 立刻扫：radarhub fresh5 新数据（5 国 md5 全变）+ 12 源重拉，筛出 67 条新候选
+# 7号 台湾 Trojan WS 3.73 Mbps（出口 61.224.122.101，中华电信，proxy/hosting 均 false，干净，跟 TW-2 同一家 bpca2026.top）
+# 注意：3.73 Mbps 偏慢（1080p 要 4-6 Mbps），当台湾干净备用，家里电信实测为准
+# 2026-12-07 10:50 第三轮现扫（用户 09:34“再找找新的”）：radarhub fresh7 新数据（5 国 md5 全变）
+# + 12 源重拉，46 条拨测、9 条通过（注意：9 条通过的全是 VLESS Reality；TW-1 也是 Reality、
+# 德国活着时手机上连不上，Reality 可能被大陆拦，这两条要手机实测才算数）
+# 8号 日本 VLESS Reality 9.24 Mbps（MoeDove，proxy/hosting 均 false，干净）| 9号 新加坡 VLESS Reality
+# 7.17 Mbps（Cyberjet，proxy/hosting 均 false，干净，SG-1 的干净备用，SG-1 11.87 更快但 proxy=true）
+# 台湾本轮 10 条全灭（干净的 220.128.110.108、新 bpca2026 子域 zephyr-tw2 都死了），台湾干净节点仍是零
+# 没加的通过项：HK vless 4.61（Akile，proxy+hosting，比 HK-1 9.79 慢）、JP 10.99（Bage，hosting=true，
+# 比干净的 JP-1 快但不干净）、JP 7.48（Nearoute 干净，比 JP-1 慢）、JP 3.43 / JP 3.63（太慢）、
+# SG 9.46（FDC hosting=true）、SG 9.09（Contabo proxy+hosting）——同国更慢/不干净的不加
+# 免费公开节点，多人共用，随时可能变慢或死掉；只看公开内容，勿登录银行/支付/重要账号
+# 2026-12-07 18:29 10号 德国 VLESS WS+TLS 12-13 Mbps（Hostly 免费档自建，Hetzner 机房 IP，
+# 纯净度 B 67 分、Bot 94.4%，不干净但看电视够用；手机电信实测通过，出口 91.98.134.63）
+# 注意：免费档每月 50 core-h，容器 16:41 起跑，约 50 小时后暂停，等下月恢复，轮换备用
+# 2026-12-08 10:35 第六轮 Reality 补测（干净 Reality 直接加，先例 JP-1/SG-2）：
+# 11号 新加坡 VLESS Reality 4.14 Mbps（Cyberjet，proxy/hosting 均 false，欺诈分 0，干净）
+# 12号 日本 VLESS Reality 5.21 Mbps（Nearoute，proxy/hosting 均 false，欺诈分 0，干净）
+# 13号 美国 VLESS Reality 5.32 Mbps（Cogent，proxy/hosting 均 false，欺诈分 0，干净）
+# 注意：Reality 可能被大陆拦，这三条要家里手机实测才算数；SG-1 已死（trojan 服务停了），先留着等复测
+# 2026-12-08 11:41 用户点头试芬兰 SS：14号 SS 13.28 Mbps（freesub 香港 SS，实际出口芬兰 NetCrafters，proxy=true、欺诈分 30，不干净，只当备用；TCP 最可能过电信，家里实测为准）
+mixed-port: 7890
+allow-lan: false
+mode: rule
+dns:
+  enable: true
+  nameserver:
+  - 223.5.5.5
+  - 114.114.114.114
+  fallback:
+  - 8.8.8.8
+proxies:
+- name: 🇹🇼 电视-TW-1
+  type: vless
+  server: 103.246.219.152
+  port: 443
+  uuid: 6a4fde6c-9cb9-4f5f-a6c2-ce41c61b4a35
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: QvpHpeq4FcHS76UCgy4-jldhWGJZOCbAn_Z7aWRCyTg
+    short-id: 5524f861c3b5d537
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+- name: 🇹🇼 电视-TW-2
+  type: trojan
+  server: zhilegelian444.bpca2026.top
+  port: 443
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: zhilegelian444.bpca2026.top
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+- name: 🇭🇰 电视-HK-1
+  type: hysteria2
+  server: 202.146.222.89
+  port: 443
+  password: "H7mP2xY9kJ4nQ8wR5tF6vB3z"
+  sni: 202.146.222.89
+  skip-cert-verify: true
+- name: 🇸🇬 电视-SG-1
+  type: trojan
+  server: 86.38.247.109
+  port: 2087
+  password: sshs8_6481354771
+  sni: ul-singapore1.09vpn.com
+  network: tcp
+  skip-cert-verify: true
+- name: 🇺🇸 电视-US-1
+  type: vmess
+  server: 38.107.226.5
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇭🇰 电视-HK-HTTP-1
+  type: http
+  server: 34.96.238.40
+  port: 8080
+- name: 🇹🇼 电视-TW-3
+  type: trojan
+  server: zhilegelian2.bpca2026.top
+  port: 443
+  password: 2c366360-0333-4738-9423-6d5b378e3594
+  sni: zhilegelian2.bpca2026.top
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: zhilegelian2.bpca2026.top
+  skip-cert-verify: true
+- name: 🇯🇵 电视-JP-1
+  type: vless
+  server: 23.175.24.78
+  port: 443
+  uuid: a725456f-d38d-40f7-933b-eb477a25731e
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: eVUpB5rJx11qjmAWU64bcWY5Jn0JSpd9UWZTDwpGAlE
+    short-id: 24a3286fe092a0c5
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+- name: 🇸🇬 电视-SG-2
+  type: vless
+  server: 163.128.98.104
+  port: 443
+  uuid: ea4aec36-df85-4369-b8f1-1d8da83ab1c7
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
+    short-id: 147ee475565ba91c
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+- name: 🇩🇪 电视-DE-1
+  type: vless
+  server: hostly-xray.hostly261123.hostly.ninja
+  port: 443
+  uuid: 0708fef8-a57b-49c7-9b17-96657ad5fd8e
+  network: ws
+  tls: true
+  servername: hostly-xray.hostly261123.hostly.ninja
+  ws-opts:
+    path: /3b9c4e6eab646c406e8c6989
+    headers:
+      Host: hostly-xray.hostly261123.hostly.ninja
+# 注意：Reality 可能被大陆拦，这三条要家里手机实测才算数；SG-1 已死（trojan 服务停了），先留着等复测
+- name: 🇸🇬 电视-SG-3
+  type: vless
+  server: 163.128.98.55
+  port: 443
+  uuid: 93e7a613-4c5a-432f-82c1-032535311a2a
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: i1RINvRzTeUwhv7zCWd6Id3VoNPy1EwDu23HvoFFaBI
+    short-id: 05fcabc8f30a6969
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+- name: 🇯🇵 电视-JP-2
+  type: vless
+  server: 116.206.93.33
+  port: 443
+  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
+    short-id: 9b395e284c122848
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+- name: 🇺🇸 电视-US-2
+  type: vless
+  server: 38.125.120.177
+  port: 443
+  uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
+    short-id: 472c65f5eb2cec18
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: 🇫🇮 电视-FI-SS-1
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+# 2026-12-09 第十轮通过：德国干净 Reality 3 条（Serva ONE LTD，欺诈 0），14.25/13.78/8.13 Mbps；Reality 在家电信全军覆没过，须手机实测才算数
+- name: 🇩🇪 电视-DE-2
+  type: vless
+  server: 151.241.173.122
+  port: 443
+  uuid: 61e05716-d2dd-47e0-914e-8d1eb6e7f952
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: IkfL34MRRnevuuUTIL21FaLNPO5YycYiMlSykwu6_FA
+    short-id: 4fc5cca298754087
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+- name: 🇩🇪 电视-DE-3
+  type: vless
+  server: 151.241.173.112
+  port: 443
+  uuid: 1e938e70-de83-4ab3-94dd-7413e5341366
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: v5nETViDgQBMLUaX3SDx785goXpunHLMVTVQ-p-fTEk
+    short-id: 8a8fb1485bee7c6b
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+- name: 🇩🇪 电视-DE-4
+  type: vless
+  server: 151.241.173.79
+  port: 443
+  uuid: 9be4a83d-3717-418d-a845-e49147cf7d63
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: 2xM5VDhb-h96TPPJ68J9oTt8PI6bBPGT7Alz0N60qlw
+    short-id: c0129ed0f372d951
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+# 2026-12-10 第十一轮通过：美国 vmess 9.91 Mbps（GTT，欺诈 0，非 Reality 无 TLS）、美国 Reality 12.34 Mbps（TOV Bitiora，欺诈 0）、香港 vless 4.33 Mbps（NetLab，欺诈 2，本轮唯一香港干净通过）；须手机实测才算数
+- name: 🇺🇸 电视-US-3
+  type: vmess
+  server: 64.81.35.177
+  port: 27957
+  uuid: 8a8fe3ed-a934-4599-959f-fafd20d1cb59
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+- name: 🇺🇸 电视-US-4
+  type: vless
+  server: 84.75.64.174
+  port: 443
+  uuid: 743aa979-b073-4884-a4fb-a67ad7683d25
+  network: tcp
+  tls: true
+  servername: be54bct.nl12.hopnode.icu
+  reality-opts:
+    public-key: 7xixVa1i5CsAiwrPlFXHv7G2mCQbT4AvPFqnqwFrEho
+    short-id: 5e13aacb2a4c9c41
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+- name: 🇭🇰 电视-HK-2
+  type: vless
+  server: 154.64.249.76
+  port: 443
+  uuid: 906814df-0fa2-4c20-b061-d5c1a2131bdb
+  network: tcp
+  tls: true
+  servername: liangyan.top
+  flow: xtls-rprx-vision
+- name: 🇱🇻 电视-LV-1
+  type: vless
+  server: 72.56.53.26
+  port: 443
+  uuid: 1b7f90cf-1fb9-4457-892a-a4c4eef01a9b
+  network: tcp
+  tls: true
+  servername: status74.killershop.shop
+  reality-opts:
+    public-key: JC22U77q6jkMdLSaJHu21s8dhQ-eVqhEYU2zVWmUgR8
+    short-id: 1b2a3f
+  client-fingerprint: firefox
+  flow: xtls-rprx-vision
+- name: 🇩🇪 电视-DE-5
+  type: vless
+  server: 151.241.173.174
+  port: 443
+  uuid: 188d6799-e350-489d-929a-9a598fdf187f
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: z2iQILvRZy1tKmZcpgxDIl8re0M6NikdeJxyGEdUTAU
+    short-id: e868a1491c7bbafe
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+- name: 🇳🇱 电视-NL-SS-1
+  type: ss
+  server: 213.176.16.147
+  port: 1080
+  cipher: chacha20-ietf-poly1305
+  password: "lPqY7vP1FQ6EN47cUqw2a5tZXA_GAqF_"
+proxy-groups:
+- name: 🚀 电视自动
+  type: url-test
+  proxies:
+  - 🇹🇼 电视-TW-1
+  - 🇹🇼 电视-TW-2
+  - 🇭🇰 电视-HK-1
+  - 🇸🇬 电视-SG-1
+  - 🇺🇸 电视-US-1
+  - 🇭🇰 电视-HK-HTTP-1
+  - 🇹🇼 电视-TW-3
+  - 🇯🇵 电视-JP-1
+  - 🇸🇬 电视-SG-2
+  - 🇩🇪 电视-DE-1
+  - 🇸🇬 电视-SG-3
+  - 🇯🇵 电视-JP-2
+  - 🇺🇸 电视-US-2
+  - 🇫🇮 电视-FI-SS-1
+  - 🇩🇪 电视-DE-2
+  - 🇩🇪 电视-DE-3
+  - 🇩🇪 电视-DE-4
+  - 🇺🇸 电视-US-3
+  - 🇺🇸 电视-US-4
+  - 🇭🇰 电视-HK-2
+  - 🇱🇻 电视-LV-1
+  - 🇩🇪 电视-DE-5
+  - 🇳🇱 电视-NL-SS-1
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+- name: 电视手动
+  type: select
+  proxies:
+  - 🇹🇼 电视-TW-1
+  - 🇹🇼 电视-TW-2
+  - 🇭🇰 电视-HK-1
+  - 🇸🇬 电视-SG-1
+  - 🇺🇸 电视-US-1
+  - 🇭🇰 电视-HK-HTTP-1
+  - 🇹🇼 电视-TW-3
+  - 🇯🇵 电视-JP-1
+  - 🇸🇬 电视-SG-2
+  - 🇩🇪 电视-DE-1
+  - 🇸🇬 电视-SG-3
+  - 🇯🇵 电视-JP-2
+  - 🇺🇸 电视-US-2
+  - 🇫🇮 电视-FI-SS-1
+  - 🇩🇪 电视-DE-2
+  - 🇩🇪 电视-DE-3
+  - 🇩🇪 电视-DE-4
+  - 🇺🇸 电视-US-3
+  - 🇺🇸 电视-US-4
+  - 🇭🇰 电视-HK-2
+  - 🇱🇻 电视-LV-1
+  - 🇩🇪 电视-DE-5
+  - 🇳🇱 电视-NL-SS-1
+rules:
+- MATCH,🚀 电视自动
