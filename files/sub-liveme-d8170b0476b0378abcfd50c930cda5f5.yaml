@@ -1,0 +1,29 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+proxies:
+  - name: "liveme-TR"
+    type: vless
+    server: altnode261122.liveme.page
+    port: 443
+    uuid: ace253c4-9979-4125-8f51-56f646eaf65b
+    network: ws
+    tls: true
+    udp: false
+    servername: altnode261122.liveme.page
+    client-fingerprint: chrome
+    ws-opts:
+      path: "/1dbd3fef743cfbec"
+      headers:
+        Host: altnode261122.liveme.page
+proxy-groups:
+  - name: "PROXY"
+    type: select
+    proxies:
+      - "liveme-TR"
+      - DIRECT
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
