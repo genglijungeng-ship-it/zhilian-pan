@@ -1,0 +1,119 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+proxies:
+  - name: "首尔-韩国家宽"
+    type: vless
+    server: media-sync.onpod.ai
+    port: 443
+    uuid: 89a92809-3525-42b0-a6cd-e3205776bc80
+    udp: false
+    tls: true
+    servername: media-sync.onpod.ai
+    network: ws
+    ws-opts:
+      path: "/ee8b183c6cea8d9f19-kr"
+      headers:
+        Host: media-sync.onpod.ai
+  - name: "首尔-日本家宽"
+    type: vless
+    server: media-sync.onpod.ai
+    port: 443
+    uuid: f8b4736b-5d75-4c8c-9f2e-5ee688de4ab3
+    udp: false
+    tls: true
+    servername: media-sync.onpod.ai
+    network: ws
+    ws-opts:
+      path: "/d317f78f4f74d66843-jp"
+      headers:
+        Host: media-sync.onpod.ai
+  - name: "首尔-香港家宽"
+    type: vless
+    server: media-sync.onpod.ai
+    port: 443
+    uuid: b1cc0cc7-ae4a-43cb-b7a1-95572b1305ff
+    udp: false
+    tls: true
+    servername: media-sync.onpod.ai
+    network: ws
+    ws-opts:
+      path: "/d2a88ee0f329909e99-hk"
+      headers:
+        Host: media-sync.onpod.ai
+  - name: "首尔-台湾家宽"
+    type: vless
+    server: media-sync.onpod.ai
+    port: 443
+    uuid: 48060e6a-8630-4591-be13-fcbfdc037534
+    udp: false
+    tls: true
+    servername: media-sync.onpod.ai
+    network: ws
+    ws-opts:
+      path: "/ff743c0ebe6ea7d8a7-tw"
+      headers:
+        Host: media-sync.onpod.ai
+  - name: "首尔-越南家宽"
+    type: vless
+    server: media-sync.onpod.ai
+    port: 443
+    uuid: e3c7a793-53c8-4819-b0e1-4a499226f4e2
+    udp: false
+    tls: true
+    servername: media-sync.onpod.ai
+    network: ws
+    ws-opts:
+      path: "/fe07b1d59a93cd7efb-vn"
+      headers:
+        Host: media-sync.onpod.ai
+  - name: "首尔-自动最快"
+    type: vless
+    server: media-sync.onpod.ai
+    port: 443
+    uuid: 61645ad4-ecb6-491d-99cf-862eefb97900
+    udp: false
+    tls: true
+    servername: media-sync.onpod.ai
+    network: ws
+    ws-opts:
+      path: "/57d0faa961cbb89056-auto"
+      headers:
+        Host: media-sync.onpod.ai
+  - name: "首尔-首尔直出"
+    type: vless
+    server: media-sync.onpod.ai
+    port: 443
+    uuid: a04f382e-4b3c-41c5-8ddd-b600e7c91acc
+    udp: false
+    tls: true
+    servername: media-sync.onpod.ai
+    network: ws
+    ws-opts:
+      path: "/34c86bc02a8defeb30-seoul"
+      headers:
+        Host: media-sync.onpod.ai
+proxy-groups:
+  - name: "国内直连"
+    type: select
+    proxies:
+      - DIRECT
+      - "首尔家宽链"
+  - name: "首尔家宽链"
+    type: select
+    proxies:
+      - "首尔-韩国家宽"
+      - "首尔-日本家宽"
+      - "首尔-香港家宽"
+      - "首尔-台湾家宽"
+      - "首尔-越南家宽"
+      - "首尔-自动最快"
+      - "首尔-首尔直出"
+rules:
+  - GEOSITE,private,国内直连
+  - GEOSITE,cn,国内直连
+  - GEOIP,private,国内直连,no-resolve
+  - GEOIP,CN,国内直连
+  - MATCH,首尔家宽链
