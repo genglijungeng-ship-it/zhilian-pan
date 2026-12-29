@@ -1,0 +1,345 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+unified-delay: true
+tcp-concurrent: true
+dns:
+  enable: true
+  nameserver:
+  - 223.5.5.5
+  - 114.114.114.114
+  fallback:
+  - 8.8.8.8
+proxies:
+- name: '前置·优选IPv4_SJC圣何塞_25.4 #1'
+  type: vless
+  uuid: e01b4846-b21c-476e-888a-7f73095d0efc
+  server: 104.17.131.19
+  port: 443
+  network: ws
+  tls: true
+  servername: blog-assets-sync-1so.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /q5fl5uw52i
+    headers:
+      Host: blog-assets-sync-1so.pages.dev
+- name: '前置·优选IPv4_HKG香港_16.31 #2'
+  type: vless
+  uuid: e01b4846-b21c-476e-888a-7f73095d0efc
+  server: 104.20.24.194
+  port: 443
+  network: ws
+  tls: true
+  servername: blog-assets-sync-1so.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /q5fl5uw52i
+    headers:
+      Host: blog-assets-sync-1so.pages.dev
+- name: '前置·优选IPv4_HKG香港_15.95 #3'
+  type: vless
+  uuid: e01b4846-b21c-476e-888a-7f73095d0efc
+  server: 172.67.202.188
+  port: 443
+  network: ws
+  tls: true
+  servername: blog-assets-sync-1so.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /q5fl5uw52i
+    headers:
+      Host: blog-assets-sync-1so.pages.dev
+- name: '前置·优选IPv4_HKG香港_15.67 #4'
+  type: vless
+  uuid: e01b4846-b21c-476e-888a-7f73095d0efc
+  server: 104.21.36.18
+  port: 443
+  network: ws
+  tls: true
+  servername: blog-assets-sync-1so.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /q5fl5uw52i
+    headers:
+      Host: blog-assets-sync-1so.pages.dev
+- name: '前置·优选IPv4_HKG香港_14.01 #5'
+  type: vless
+  uuid: e01b4846-b21c-476e-888a-7f73095d0efc
+  server: 104.18.24.221
+  port: 443
+  network: ws
+  tls: true
+  servername: blog-assets-sync-1so.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /q5fl5uw52i
+    headers:
+      Host: blog-assets-sync-1so.pages.dev
+- name: '前置·优选IPv4_HKG香港_13.81 #6'
+  type: vless
+  uuid: e01b4846-b21c-476e-888a-7f73095d0efc
+  server: 104.26.10.82
+  port: 443
+  network: ws
+  tls: true
+  servername: blog-assets-sync-1so.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /q5fl5uw52i
+    headers:
+      Host: blog-assets-sync-1so.pages.dev
+- name: '前置·优选IPv4_HKG香港_10.48 #7'
+  type: vless
+  uuid: e01b4846-b21c-476e-888a-7f73095d0efc
+  server: 162.159.128.41
+  port: 443
+  network: ws
+  tls: true
+  servername: blog-assets-sync-1so.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /q5fl5uw52i
+    headers:
+      Host: blog-assets-sync-1so.pages.dev
+- name: '前置·优选 18.4M #11'
+  type: vless
+  uuid: e01b4846-b21c-476e-888a-7f73095d0efc
+  server: 104.19.64.1
+  port: 443
+  network: ws
+  tls: true
+  servername: blog-assets-sync-1so.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /q5fl5uw52i
+    headers:
+      Host: blog-assets-sync-1so.pages.dev
+- name: '前置·优选 手机实测绿 11.5M #16'
+  type: vless
+  uuid: e01b4846-b21c-476e-888a-7f73095d0efc
+  server: 104.17.128.1
+  port: 443
+  network: ws
+  tls: true
+  servername: blog-assets-sync-1so.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /q5fl5uw52i
+    headers:
+      Host: blog-assets-sync-1so.pages.dev
+- name: '前置·优选 12.6M #17'
+  type: vless
+  uuid: e01b4846-b21c-476e-888a-7f73095d0efc
+  server: 104.17.64.1
+  port: 443
+  network: ws
+  tls: true
+  servername: blog-assets-sync-1so.pages.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /q5fl5uw52i
+    headers:
+      Host: blog-assets-sync-1so.pages.dev
+- name: 🇸🇬 电视-SG-1·链
+  type: trojan
+  server: 86.38.247.109
+  port: 2087
+  password: sshs8_6481354771
+  sni: ul-singapore1.09vpn.com
+  network: tcp
+  skip-cert-verify: true
+  dialer-proxy: 前置·CF自动选最快
+- name: 🇺🇸 电视-US-1·链
+  type: vmess
+  server: 38.107.226.5
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  dialer-proxy: 前置·CF自动选最快
+- name: 🇯🇵 电视-JP-1·链
+  type: vless
+  server: 23.175.24.78
+  port: 443
+  uuid: a725456f-d38d-40f7-933b-eb477a25731e
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: eVUpB5rJx11qjmAWU64bcWY5Jn0JSpd9UWZTDwpGAlE
+    short-id: 24a3286fe092a0c5
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+  dialer-proxy: 前置·CF自动选最快
+- name: 🇸🇬 电视-SG-2·链
+  type: vless
+  server: 163.128.98.104
+  port: 443
+  uuid: ea4aec36-df85-4369-b8f1-1d8da83ab1c7
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs
+    short-id: 147ee475565ba91c
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+  dialer-proxy: 前置·CF自动选最快
+- name: 🇯🇵 电视-JP-2·链
+  type: vless
+  server: 116.206.93.33
+  port: 443
+  uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI
+    short-id: 9b395e284c122848
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+  dialer-proxy: 前置·CF自动选最快
+- name: 🇺🇸 电视-US-2·链
+  type: vless
+  server: 38.125.120.177
+  port: 443
+  uuid: 58c71bfc-ec29-4b4a-b255-b32d9bc4b125
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: LgR1YOZUolFwgJp_c3lUldgcriz9W0-7bwiC0o_owl8
+    short-id: 472c65f5eb2cec18
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  dialer-proxy: 前置·CF自动选最快
+- name: 🇫🇮 电视-FI-SS-1·链
+  type: ss
+  server: 213.176.92.148
+  port: 40647
+  cipher: aes-256-gcm
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  dialer-proxy: 前置·CF自动选最快
+- name: 🇩🇪 电视-DE-2·链
+  type: vless
+  server: 151.241.173.122
+  port: 443
+  uuid: 61e05716-d2dd-47e0-914e-8d1eb6e7f952
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: IkfL34MRRnevuuUTIL21FaLNPO5YycYiMlSykwu6_FA
+    short-id: 4fc5cca298754087
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+  dialer-proxy: 前置·CF自动选最快
+- name: 🇩🇪 电视-DE-3·链
+  type: vless
+  server: 151.241.173.112
+  port: 443
+  uuid: 1e938e70-de83-4ab3-94dd-7413e5341366
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: v5nETViDgQBMLUaX3SDx785goXpunHLMVTVQ-p-fTEk
+    short-id: 8a8fb1485bee7c6b
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  dialer-proxy: 前置·CF自动选最快
+- name: 🇩🇪 电视-DE-4·链
+  type: vless
+  server: 151.241.173.79
+  port: 443
+  uuid: 9be4a83d-3717-418d-a845-e49147cf7d63
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: 2xM5VDhb-h96TPPJ68J9oTt8PI6bBPGT7Alz0N60qlw
+    short-id: c0129ed0f372d951
+  client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  dialer-proxy: 前置·CF自动选最快
+- name: 🇩🇪 电视-DE-5·链
+  type: vless
+  server: 151.241.173.174
+  port: 443
+  uuid: 188d6799-e350-489d-929a-9a598fdf187f
+  network: tcp
+  tls: true
+  servername: www.apple.com
+  reality-opts:
+    public-key: z2iQILvRZy1tKmZcpgxDIl8re0M6NikdeJxyGEdUTAU
+    short-id: e868a1491c7bbafe
+  client-fingerprint: safari
+  flow: xtls-rprx-vision
+  dialer-proxy: 前置·CF自动选最快
+proxy-groups:
+- name: 电视测试·自动
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: false
+  proxies:
+  - 🇸🇬 电视-SG-1·链
+  - 🇺🇸 电视-US-1·链
+  - 🇯🇵 电视-JP-1·链
+  - 🇸🇬 电视-SG-2·链
+  - 🇯🇵 电视-JP-2·链
+  - 🇺🇸 电视-US-2·链
+  - 🇫🇮 电视-FI-SS-1·链
+  - 🇩🇪 电视-DE-2·链
+  - 🇩🇪 电视-DE-3·链
+  - 🇩🇪 电视-DE-4·链
+  - 🇩🇪 电视-DE-5·链
+- name: 电视测试·手动
+  type: select
+  proxies:
+  - 电视测试·自动
+  - 🇸🇬 电视-SG-1·链
+  - 🇺🇸 电视-US-1·链
+  - 🇯🇵 电视-JP-1·链
+  - 🇸🇬 电视-SG-2·链
+  - 🇯🇵 电视-JP-2·链
+  - 🇺🇸 电视-US-2·链
+  - 🇫🇮 电视-FI-SS-1·链
+  - 🇩🇪 电视-DE-2·链
+  - 🇩🇪 电视-DE-3·链
+  - 🇩🇪 电视-DE-4·链
+  - 🇩🇪 电视-DE-5·链
+- name: 前置·CF自动选最快
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: false
+  proxies:
+  - '前置·优选IPv4_SJC圣何塞_25.4 #1'
+  - '前置·优选IPv4_HKG香港_16.31 #2'
+  - '前置·优选IPv4_HKG香港_15.95 #3'
+  - '前置·优选IPv4_HKG香港_15.67 #4'
+  - '前置·优选IPv4_HKG香港_14.01 #5'
+  - '前置·优选IPv4_HKG香港_13.81 #6'
+  - '前置·优选IPv4_HKG香港_10.48 #7'
+  - '前置·优选 18.4M #11'
+  - '前置·优选 手机实测绿 11.5M #16'
+  - '前置·优选 12.6M #17'
+- name: 国内直连
+  type: select
+  proxies:
+  - DIRECT
+rules:
+- GEOSITE,private,国内直连
+- GEOSITE,cn,国内直连
+- GEOIP,private,国内直连,no-resolve
+- GEOIP,CN,国内直连
+- MATCH,电视测试·手动
