@@ -1,0 +1,28 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+proxies:
+  - name: "US-Unbroker-备用"
+    type: vless
+    server: cedar-relay-web-0n1tkuq.apps.unbroker.cloud
+    port: 443
+    uuid: 0c1f7d1c-41cd-421f-b386-469460c2c781
+    network: ws
+    tls: true
+    udp: false
+    servername: cedar-relay-web-0n1tkuq.apps.unbroker.cloud
+    ws-opts:
+      path: "/fcb31e59f02dbe61"
+      headers:
+        Host: cedar-relay-web-0n1tkuq.apps.unbroker.cloud
+proxy-groups:
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "US-Unbroker-备用"
+      - DIRECT
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,节点选择
